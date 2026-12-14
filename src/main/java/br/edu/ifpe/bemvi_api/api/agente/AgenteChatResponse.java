@@ -1,0 +1,25 @@
+package br.edu.ifpe.bemvi_api.api.agente;
+
+import java.util.ArrayList;
+import java.util.List;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class AgenteChatResponse {
+
+    private String resposta;
+    private List<ProfissionalSugeridoDTO> profissionaisSugeridos = new ArrayList<>();
+
+    @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class ProfissionalSugeridoDTO {
+        private Long id;
+        private String nome;
+        private String registroProfissional;
+    }
+}
