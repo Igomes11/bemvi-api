@@ -24,7 +24,13 @@ public class MaeCuidadoraService {
 
         mae.setNome(dto.getNome());
         mae.setEmail(dto.getEmail());
-        mae.setSenha(dto.getSenha());
+
+        if (dto.getSenha() != null && !dto.getSenha().isBlank()) {
+            mae.setSenha(dto.getSenha());
+        } else if (mae.getSenha() == null) {
+            mae.setSenha("AUTH_GERENCIADO");
+        }
+
         mae.setModoAnonimo(dto.getModoAnonimo() != null ? dto.getModoAnonimo() : Boolean.FALSE);
 
         return mae;

@@ -22,7 +22,6 @@ public class MaeCuidadoraDTO {
     @Email(message = "Informe um e-mail válido")
     private String email;
 
-    @NotBlank(message = "A Senha é de preenchimento obrigatório")
     private String senha;
 
     private Boolean modoAnonimo;

@@ -2,7 +2,6 @@ package br.edu.ifpe.bemvi_api.api.filho;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import br.edu.ifpe.bemvi_api.api.condicao.Condicao;
@@ -11,18 +10,15 @@ import br.edu.ifpe.bemvi_api.api.maeCuidadora.MaeCuidadora;
 import br.edu.ifpe.bemvi_api.api.maeCuidadora.MaeCuidadoraRepository;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
 
 @Service
+@RequiredArgsConstructor
 public class FilhoService {
 
-    @Autowired
-    private FilhoRepository filhoRepository;
-
-    @Autowired
-    private MaeCuidadoraRepository maeRepository;
-
-    @Autowired
-    private CondicaoRepository condicaoRepository;
+    private final FilhoRepository filhoRepository;
+    private final MaeCuidadoraRepository maeRepository;
+    private final CondicaoRepository condicaoRepository;
 
     public List<Filho> listarTodos() {
         return filhoRepository.findAll();

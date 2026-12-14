@@ -33,4 +33,7 @@ public class RelatoAvaliacao extends EntidadeAuditavel {
     @ManyToOne
     @JoinColumn(name = "mae_id")
     private MaeCuidadora mae;
+
+    @Column(name = "anonimo")
+    private Boolean anonimo = Boolean.FALSE;
 }

@@ -24,18 +24,22 @@ public class SecurityFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
-        
-        String token = this.recoverToken(request);
-        
-        if (token != null) {
-            String login = tokenService.validateToken(token);
-            if (!login.isEmpty()) {
-                UserDetails user = usuarioRepository.findByEmail(login);
 
-                if (user != null) {
-                    var authentication = new UsernamePasswordAuthenticationToken(user, null, user.getAuthorities());
-                    SecurityContextHolder.getContext().setAuthentication(authentication);
+        String token = this.recoverToken(request);
+
+        if (token != null && !request.getServletPath().startsWith("/auth/")) {
+            try {
+                String login = tokenService.validateToken(token);
+                if (login != null && !login.isEmpty()) {
+                    UserDetails user = usuarioRepository.findByEmail(login);
+
+                    if (user != null) {
+                        var authentication = new UsernamePasswordAuthenticationToken(user, null, user.getAuthorities());
+                        SecurityContextHolder.getContext().setAuthentication(authentication);
+                    }
                 }
+            } catch (Exception ignored) {
+                // Ignora token inválido/expirado para não bloquear rotas públicas
             }
         }
         filterChain.doFilter(request, response);

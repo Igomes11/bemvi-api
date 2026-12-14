@@ -1,12 +1,13 @@
 package br.edu.ifpe.bemvi_api.api.relatoAvaliacao;
 
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
 import br.edu.ifpe.bemvi_api.api.maeCuidadora.MaeCuidadora;
 import br.edu.ifpe.bemvi_api.api.maeCuidadora.MaeCuidadoraRepository;
 import br.edu.ifpe.bemvi_api.api.profissional.Profissional;
 import br.edu.ifpe.bemvi_api.api.profissional.ProfissionalRepository;
-import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 public class RelatoAvaliacaoService {
@@ -27,6 +28,7 @@ public class RelatoAvaliacaoService {
         RelatoAvaliacao relato = new RelatoAvaliacao();
         relato.setComentario(dto.getComentario());
         relato.setNota(dto.getNota());
+        relato.setAnonimo(dto.getAnonimo() != null ? dto.getAnonimo() : Boolean.FALSE);
 
         if (dto.getProfissionalId() != null) {
             Profissional profissional = profissionalRepository.findById(dto.getProfissionalId())
@@ -38,6 +40,9 @@ public class RelatoAvaliacaoService {
             MaeCuidadora mae = maeCuidadoraRepository.findById(dto.getMaeId())
                     .orElseThrow(() -> new RuntimeException("Mãe não encontrada"));
             relato.setMae(mae);
+            if (dto.getAnonimo() == null && mae.getModoAnonimo() != null) {
+                relato.setAnonimo(mae.getModoAnonimo());
+            }
         }
 
         RelatoAvaliacao salvo = relatoAvaliacaoRepository.save(relato);
@@ -50,6 +55,9 @@ public class RelatoAvaliacaoService {
 
         relato.setComentario(dto.getComentario());
         relato.setNota(dto.getNota());
+        if (dto.getAnonimo() != null) {
+            relato.setAnonimo(dto.getAnonimo());
+        }
 
         if (dto.getProfissionalId() != null) {
             Profissional profissional = profissionalRepository.findById(dto.getProfissionalId())
@@ -57,6 +65,12 @@ public class RelatoAvaliacaoService {
             relato.setProfissional(profissional);
         } else {
             relato.setProfissional(null);
+        }
+
+        if (dto.getMaeId() != null) {
+            MaeCuidadora mae = maeCuidadoraRepository.findById(dto.getMaeId())
+                    .orElseThrow(() -> new RuntimeException("Mãe não encontrada"));
+            relato.setMae(mae);
         }
 
         RelatoAvaliacao atualizado = relatoAvaliacaoRepository.save(relato);

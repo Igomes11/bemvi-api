@@ -32,6 +32,10 @@ public class CondicaoService {
 
     @Transactional
     public Condicao salvar(CondicaoDTO dto) {
+        if (repository.existsByNomeIgnoreCase(dto.getNome())) {
+            throw new IllegalArgumentException("Condição já cadastrada: " + dto.getNome());
+        }
+
         Condicao condicao = new Condicao();
         condicao.setNome(dto.getNome());
         condicao.setDescricao(dto.getDescricao());

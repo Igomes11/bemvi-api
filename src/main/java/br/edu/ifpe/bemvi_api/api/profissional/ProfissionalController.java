@@ -2,7 +2,6 @@ package br.edu.ifpe.bemvi_api.api.profissional;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -15,13 +14,14 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/api/profissionais")
+@RequiredArgsConstructor
 public class ProfissionalController {
 
-    @Autowired
-    private ProfissionalService service;
+    private final ProfissionalService service;
 
     @PostMapping
     public ResponseEntity<ProfissionalDTO> cadastrar(@RequestBody @Valid ProfissionalDTO dto) {

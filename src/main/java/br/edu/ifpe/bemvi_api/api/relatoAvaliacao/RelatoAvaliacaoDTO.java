@@ -18,10 +18,13 @@ public class RelatoAvaliacaoDTO {
 
     private Integer nota;
 
+    private Boolean anonimo;
+
     private Long profissionalId;
     private ProfissionalDTO profissional;
 
     private Long maeId;
+    private String maeNome;
 
     public static RelatoAvaliacaoDTO toDTO(RelatoAvaliacao entity) {
         if (entity == null) {
@@ -31,9 +34,11 @@ public class RelatoAvaliacaoDTO {
         dto.setId(entity.getId());
         dto.setComentario(entity.getComentario());
         dto.setNota(entity.getNota());
+        dto.setAnonimo(entity.getAnonimo());
         dto.setProfissionalId(entity.getProfissional() != null ? entity.getProfissional().getId() : null);
         dto.setProfissional(ProfissionalDTO.toDTO(entity.getProfissional()));
         dto.setMaeId(entity.getMae() != null ? entity.getMae().getId() : null);
+        dto.setMaeNome(entity.getMae() != null ? entity.getMae().getNome() : null);
         return dto;
     }
 }

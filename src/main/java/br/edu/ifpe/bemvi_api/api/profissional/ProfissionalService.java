@@ -3,22 +3,23 @@ package br.edu.ifpe.bemvi_api.api.profissional;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import br.edu.ifpe.bemvi_api.api.condicao.Condicao;
 import br.edu.ifpe.bemvi_api.api.condicao.CondicaoRepository;
+import br.edu.ifpe.bemvi_api.api.filho.Filho;
+import br.edu.ifpe.bemvi_api.api.filho.FilhoRepository;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
 
 @Service
+@RequiredArgsConstructor
 public class ProfissionalService {
 
-    @Autowired
-    private ProfissionalRepository profissionalRepository;
-
-    @Autowired
-    private CondicaoRepository condicaoRepository;
+    private final ProfissionalRepository profissionalRepository;
+    private final CondicaoRepository condicaoRepository;
+    private final FilhoRepository filhoRepository;
 
     @Transactional
     public ProfissionalDTO cadastrar(ProfissionalDTO dto) {
@@ -29,31 +30,42 @@ public class ProfissionalService {
         profissional.setRegistroProfissional(dto.getRegistroProfissional());
         profissional.setCondicoes(condicoes);
 
-        profissional = profissionalRepository.save(profissional);
-        return new ProfissionalDTO(profissional);
+        Profissional salvo = profissionalRepository.save(profissional);
+        return ProfissionalDTO.toDTO(salvo);
     }
 
     public List<ProfissionalDTO> listar() {
         return profissionalRepository.findAll().stream()
-                .map(ProfissionalDTO::new)
+                .map(ProfissionalDTO::toDTO)
                 .collect(Collectors.toList());
     }
 
     public ProfissionalDTO buscarPorId(Long id) {
         Profissional profissional = profissionalRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Profissional não encontrado com id: " + id));
-        return new ProfissionalDTO(profissional);
+        return ProfissionalDTO.toDTO(profissional);
     }
 
     public List<ProfissionalDTO> buscarPorCondicao(Long condicaoId) {
-        return profissionalRepository.findByCondicoesId(condicaoId).stream()
-                .map(ProfissionalDTO::new)
+        return profissionalRepository.findAll().stream()
+                .filter(p -> p.getCondicoes() != null &&
+                        p.getCondicoes().stream().anyMatch(c -> c.getId().equals(condicaoId)))
+                .map(ProfissionalDTO::toDTO)
                 .collect(Collectors.toList());
     }
 
     public List<ProfissionalDTO> buscarCompativeisComFilho(Long filhoId) {
-        return profissionalRepository.findProfissionaisCompativeisComFilho(filhoId).stream()
-                .map(ProfissionalDTO::new)
+        Filho filho = filhoRepository.findById(filhoId)
+                .orElseThrow(() -> new EntityNotFoundException("Filho não encontrado com id: " + filhoId));
+
+        List<Long> condicoesFilhoIds = filho.getCondicoes().stream()
+                .map(Condicao::getId)
+                .collect(Collectors.toList());
+
+        return profissionalRepository.findAll().stream()
+                .filter(p -> p.getCondicoes() != null &&
+                        p.getCondicoes().stream().anyMatch(c -> condicoesFilhoIds.contains(c.getId())))
+                .map(ProfissionalDTO::toDTO)
                 .collect(Collectors.toList());
     }
 
@@ -68,8 +80,8 @@ public class ProfissionalService {
         profissional.setRegistroProfissional(dto.getRegistroProfissional());
         profissional.setCondicoes(condicoes);
 
-        profissional = profissionalRepository.save(profissional);
-        return new ProfissionalDTO(profissional);
+        Profissional atualizado = profissionalRepository.save(profissional);
+        return ProfissionalDTO.toDTO(atualizado);
     }
 
     @Transactional

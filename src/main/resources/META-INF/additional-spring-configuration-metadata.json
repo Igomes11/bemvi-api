@@ -1,0 +1,10 @@
+{
+  "properties": [
+    {
+      "name": "api.security.token.secret",
+      "type": "java.lang.String",
+      "description": "Chave secreta usada para assinar e validar tokens JWT.",
+      "defaultValue": "bemvi-api-secret-key-2026"
+    }
+  ]
+}

@@ -7,6 +7,7 @@ import br.edu.ifpe.bemvi_api.api.condicao.Condicao;
 import br.edu.ifpe.bemvi_api.util.EntidadeAuditavel;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
@@ -30,7 +31,7 @@ public class Profissional extends EntidadeAuditavel {
     @Column(name = "registro_profissional", nullable = false, unique = true)
     private String registroProfissional;
 
-    @ManyToMany
+    @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
         name = "prof_especialidade",
         joinColumns = @JoinColumn(name = "profissional_id"),
